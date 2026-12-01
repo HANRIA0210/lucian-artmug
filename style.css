@@ -280,3 +280,12 @@ b { font-weight: 700; }
 .work-group + .work-group { margin-top: 56px; }
 .work-title { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 22px; font-size: 20px; font-weight: 800; color: var(--text); }
 .work-title::before, .work-title::after { content: ''; width: 40px; height: 2px; border-radius: 2px; background: var(--lav); }
+
+/* 신청서 — 추가금 요소 체크 */
+.addon-pick { display: flex; flex-direction: column; gap: 6px; }
+.addon-pick .ap { display: flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 10px 12px; border-radius: 12px; background: var(--bg-2); border: 1px solid transparent; cursor: pointer; font-size: 14px !important; color: var(--text) !important; }
+.addon-pick .ap:hover { border-color: var(--lav); }
+.addon-pick .ap input { display: inline-block !important; width: 18px !important; height: 18px; margin: 0 !important; padding: 0 !important; flex: 0 0 18px; accent-color: var(--lav-d); }
+.addon-pick .ap-name { flex: 1; }
+.addon-pick .ap-price { color: var(--lav-d); white-space: nowrap; font-size: 13px; }
+.addon-pick .ap:has(input:checked) { background: var(--lav-l); border-color: var(--lav-d); }

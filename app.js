@@ -38,6 +38,12 @@ function lucianStart(C) {
   }).join('');
   $('#addons').innerHTML = list(P.addons).map(function (a) { return '<li><span>' + (a.name || '') + '</span><b>' + (a.price || '') + '</b></li>'; }).join('');
   if (!list(P.addons).length) $('.addons-card').style.display = 'none';
+  var plain = function (t) { var d = document.createElement('div'); d.innerHTML = String(t || ''); return d.textContent.trim(); };
+  $('#addonPick').innerHTML = list(P.addons).map(function (x, i) {
+    return '<label class="ap"><input type="checkbox" data-addon="' + i + '"><span class="ap-name"></span><b class="ap-price"></b></label>';
+  }).join('');
+  $$('#addonPick .ap').forEach(function (el, i) { var x = list(P.addons)[i]; $('.ap-name', el).textContent = plain(x.name); $('.ap-price', el).textContent = plain(x.price); });
+  if (!list(P.addons).length) { $('#addonPick').innerHTML = '<p class="hint">추가금 요소가 없어요.</p>'; }
   if (!list(C.included).length) $('.common').style.display = 'none';
   $('#steps').innerHTML = list(C.process).map(function (p) { return '<li><b>' + p.title + '</b><span>' + p.text + '</span></li>'; }).join('');
   $('#notices').innerHTML = list(C.notices).map(function (n, i) {
@@ -162,6 +168,12 @@ function lucianStart(C) {
   };
   var v = function (id) { return $('#' + id).value.trim(); };
 
+  function pickedAddons() {
+    var rows = $$('#addonPick .ap').filter(function (el) { return $('input', el).checked; })
+      .map(function (el) { return '- ' + $('.ap-name', el).textContent + ' (' + $('.ap-price', el).textContent + ')'; });
+    return rows.length ? rows : ['- 없음'];
+  }
+
   function buildText() {
     return [
       '[ 디자인 신청 양식 ]',
@@ -174,12 +186,15 @@ function lucianStart(C) {
       '2. 상세 옵션'
     ].concat(labels.map(function (l) { return '- ' + l[1] + ' : ' + state[l[0]]; })).concat([
       '',
-      '3. 희망 마감일(기본 마감일 15일, 빠른마감시 추가금) : ' + v('f_due'),
+      '3. 추가금 요소'
+    ]).concat(pickedAddons()).concat([
       '',
-      '4. 컨셉 설명 :',
+      '4. 희망 마감일(기본 마감일 15일, 빠른마감시 추가금) : ' + v('f_due'),
+      '',
+      '5. 컨셉 설명 :',
       v('f_concept'),
       '',
-      '5. 자료 전달 : ' + v('f_drive')
+      '6. 자료 전달 : ' + v('f_drive')
     ]).join('\n');
   }
 
@@ -192,7 +207,7 @@ function lucianStart(C) {
   }
 
   $$('#form input, #form textarea').forEach(function (el) {
-    el.addEventListener('input', function () { render(); if (el.id === 'f_ko') applyPreview(); });
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { render(); if (el.id === 'f_ko') applyPreview(); });
   });
 
   $('#copyBtn').addEventListener('click', function () {

@@ -34,6 +34,10 @@
     ],
     "addons": [
       {
+        "name": "채팅창 뒷배경, 전체 프레임",
+        "price": "40,000원"
+      },
+      {
         "name": "채팅창 화려한 장식 + 애니메이션 (키링, 별똥별, 은하수 등등)",
         "price": "30,000원"
       },
@@ -115,8 +119,18 @@
   ],
   "works": [
     {
+      "src": "works/rb14.jpg",
+      "gif": "works/rb14.gif",
+      "cat": "chat"
+    },
+    {
       "src": "works/rb01.jpg",
       "gif": "works/rb01.gif",
+      "cat": "chat"
+    },
+    {
+      "src": "works/rb15.jpg",
+      "gif": "works/rb15.gif",
       "cat": "chat"
     },
     {
@@ -145,6 +159,11 @@
       "cat": "chat"
     },
     {
+      "src": "works/rb16.jpg",
+      "gif": "works/rb16.gif",
+      "cat": "chat"
+    },
+    {
       "src": "works/rb05.jpg",
       "gif": "works/rb05.gif",
       "cat": "chat"
@@ -152,6 +171,11 @@
     {
       "src": "works/rb06.jpg",
       "gif": "works/rb06.gif",
+      "cat": "chat"
+    },
+    {
+      "src": "works/rb17.jpg",
+      "gif": "works/rb17.gif",
       "cat": "chat"
     },
     {
@@ -172,6 +196,11 @@
     {
       "src": "works/rb10.jpg",
       "gif": "works/rb10.gif",
+      "cat": "chat"
+    },
+    {
+      "src": "works/rb18.jpg",
+      "gif": "works/rb18.gif",
       "cat": "chat"
     },
     {
