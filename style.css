@@ -294,3 +294,8 @@ b { font-weight: 700; }
 .pv-addons { margin-top: 16px; }
 .pv-addons-title { display: block; margin-bottom: 10px; }
 .pv-addons .addon-pick .ap { padding: 9px 12px; font-size: 13px !important; }
+
+/* 추가금 요소 — 개수 입력 (1종당 항목) */
+.addon-pick .ap-qty { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
+.addon-pick .ap-qty input { width: 64px !important; height: 30px; padding: 4px 8px !important; margin: 0 !important; border-radius: 8px !important; border: 1px solid var(--line) !important; background: #fff !important; font: 600 13px var(--body) !important; text-align: center; }
+.addon-pick .ap-qty input:focus { border-color: var(--lav-d) !important; outline: none; }

@@ -39,18 +39,32 @@ function lucianStart(C) {
   $('#addons').innerHTML = list(P.addons).map(function (a) { return '<li><span>' + (a.name || '') + '</span><b>' + (a.price || '') + '</b></li>'; }).join('');
   if (!list(P.addons).length) $('.addons-card').style.display = 'none';
   var plain = function (t) { var d = document.createElement('div'); d.innerHTML = String(t || ''); return d.textContent.trim(); };
+  /* 신청서용 짧은 이름: 괄호 설명과 끝의 '추가'는 뺀다 */
+  var shortName = function (t) { return plain(t).replace(/\s*\([^)]*\)/g, '').replace(/\s*추가$/, '').trim(); };
+  var perUnit = function (p) { return /종당/.test(plain(p)); };
   $('#addonPick').innerHTML = list(P.addons).map(function (x, i) {
-    return '<label class="ap"><input type="checkbox" data-addon="' + i + '"><span class="ap-name"></span><b class="ap-price"></b></label>';
+    return '<label class="ap"><input type="checkbox" data-addon="' + i + '"><span class="ap-name"></span>' +
+      (perUnit(x.price) ? '<span class="ap-qty"><input type="number" min="1" max="20" placeholder="개수" data-qty="' + i + '" inputmode="numeric">종</span>' : '') +
+      '<b class="ap-price"></b></label>';
   }).join('');
-  $$('#addonPick .ap').forEach(function (el, i) { var x = list(P.addons)[i]; $('.ap-name', el).textContent = plain(x.name); $('.ap-price', el).textContent = plain(x.price); });
+  $$('#addonPick .ap').forEach(function (el, i) { var x = list(P.addons)[i]; $('.ap-name', el).textContent = shortName(x.name); $('.ap-price', el).textContent = plain(x.price); });
   if (!list(P.addons).length) { $('#addonPick').innerHTML = '<p class="hint">추가금 요소가 없어요.</p>'; }
-  /* 미리보기(옵션 고르기)에도 같은 추가금 요소 — 양쪽 체크 상태를 맞춘다 */
+  /* 미리보기(옵션 고르기)에도 같은 추가금 요소 — 양쪽 체크·개수를 맞춘다 */
   $('#pvAddonPick').innerHTML = $('#addonPick').innerHTML;
   if (!list(P.addons).length) $('.pv-addons').style.display = 'none';
   ['#addonPick', '#pvAddonPick'].forEach(function (sel) {
-    $(sel).addEventListener('change', function (e) {
+    var box = $(sel);
+    box.addEventListener('change', function (e) {
       var k = e.target.getAttribute('data-addon'); if (k === null) return;
       $$('[data-addon="' + k + '"]').forEach(function (cb) { cb.checked = e.target.checked; });
+      if (e.target.checked) $$('[data-qty="' + k + '"]').forEach(function (q) { if (!q.value) q.value = 1; });
+      render();
+    });
+    box.addEventListener('input', function (e) {
+      var k = e.target.getAttribute('data-qty'); if (k === null) return;
+      var n = e.target.value;
+      $$('[data-qty="' + k + '"]').forEach(function (q) { if (q !== e.target) q.value = n; });
+      $$('[data-addon="' + k + '"]').forEach(function (cb) { cb.checked = Number(n) > 0; });
       render();
     });
   });
@@ -180,7 +194,11 @@ function lucianStart(C) {
 
   function pickedAddons() {
     var rows = $$('#addonPick .ap').filter(function (el) { return $('input', el).checked; })
-      .map(function (el) { return '- ' + $('.ap-name', el).textContent + ' (' + $('.ap-price', el).textContent + ')'; });
+      .map(function (el) {
+        var q = $('[data-qty]', el), price = $('.ap-price', el).textContent;
+        if (q) return '- ' + $('.ap-name', el).textContent + ' : ' + (Number(q.value) || 1) + '종 (' + price + ')';
+        return '- ' + $('.ap-name', el).textContent + ' (' + price + ')';
+      });
     return rows.length ? rows : ['- 없음'];
   }
 
