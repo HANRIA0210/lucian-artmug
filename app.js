@@ -44,6 +44,16 @@ function lucianStart(C) {
   }).join('');
   $$('#addonPick .ap').forEach(function (el, i) { var x = list(P.addons)[i]; $('.ap-name', el).textContent = plain(x.name); $('.ap-price', el).textContent = plain(x.price); });
   if (!list(P.addons).length) { $('#addonPick').innerHTML = '<p class="hint">추가금 요소가 없어요.</p>'; }
+  /* 미리보기(옵션 고르기)에도 같은 추가금 요소 — 양쪽 체크 상태를 맞춘다 */
+  $('#pvAddonPick').innerHTML = $('#addonPick').innerHTML;
+  if (!list(P.addons).length) $('.pv-addons').style.display = 'none';
+  ['#addonPick', '#pvAddonPick'].forEach(function (sel) {
+    $(sel).addEventListener('change', function (e) {
+      var k = e.target.getAttribute('data-addon'); if (k === null) return;
+      $$('[data-addon="' + k + '"]').forEach(function (cb) { cb.checked = e.target.checked; });
+      render();
+    });
+  });
   if (!list(C.included).length) $('.common').style.display = 'none';
   $('#steps').innerHTML = list(C.process).map(function (p) { return '<li><b>' + p.title + '</b><span>' + p.text + '</span></li>'; }).join('');
   $('#notices').innerHTML = list(C.notices).map(function (n, i) {

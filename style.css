@@ -289,3 +289,8 @@ b { font-weight: 700; }
 .addon-pick .ap-name { flex: 1; }
 .addon-pick .ap-price { color: var(--lav-d); white-space: nowrap; font-size: 13px; }
 .addon-pick .ap:has(input:checked) { background: var(--lav-l); border-color: var(--lav-d); }
+
+/* 미리보기 패널 — 추가금 요소 */
+.pv-addons { margin-top: 16px; }
+.pv-addons-title { display: block; margin-bottom: 10px; }
+.pv-addons .addon-pick .ap { padding: 9px 12px; font-size: 13px !important; }
