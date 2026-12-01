@@ -42,8 +42,19 @@ function lucianStart(C) {
   /* 신청서용 짧은 이름: 괄호 설명과 끝의 '추가'는 뺀다 */
   var shortName = function (t) { return plain(t).replace(/\s*\([^)]*\)/g, '').replace(/\s*추가$/, '').trim(); };
   var perUnit = function (p) { return /종당/.test(plain(p)); };
+  /* 추가금 요소 → 미리보기 효과 종류 */
+  var addonKind = function (t) {
+    var n = plain(t);
+    if (/뒷배경|프레임/.test(n)) return 'frame';
+    if (/후원\s*가격|가격마다/.test(n)) return 'tier';
+    if (/장식/.test(n)) return 'deco';
+    if (/시청자.*스트리머|스트리머.*시청자/.test(n)) return 'split';
+    if (/구독|후원/.test(n)) return 'sub';
+    if (/맡김|맞김/.test(n)) return 'auto';
+    return '';
+  };
   $('#addonPick').innerHTML = list(P.addons).map(function (x, i) {
-    return '<label class="ap"><input type="checkbox" data-addon="' + i + '"><span class="ap-name"></span>' +
+    return '<label class="ap" data-kind="' + addonKind(x.name) + '"><input type="checkbox" data-addon="' + i + '"><span class="ap-name"></span>' +
       (perUnit(x.price) ? '<span class="ap-qty"><input type="number" min="1" max="20" placeholder="개수" data-qty="' + i + '" inputmode="numeric">종</span>' : '') +
       '<b class="ap-price"></b></label>';
   }).join('');
@@ -226,11 +237,34 @@ function lucianStart(C) {
     ]).join('\n');
   }
 
+  /* 체크한 추가금 요소를 왼쪽 미리보기에 예시로 보여 준다 */
+  var kindLabel = { frame: '뒷배경·프레임', deco: '장식 + 애니메이션', split: '시청자/스트리머 디자인 다르게', sub: '구독·후원 디자인 다르게', tier: '후원 가격별 디자인', auto: '맡김 디자인' };
+  var lastKinds = '';
+  function applyAddons() {
+    var scr = $('.pv-screen'); if (!scr) return;
+    var on = {}, names = [];
+    $$('#addonPick .ap').forEach(function (el) {
+      var k = el.getAttribute('data-kind'); if (!k || !$('input', el).checked) return;
+      var q = $('[data-qty]', el), n = q ? Math.max(1, Number(q.value) || 1) : 1;
+      on[k] = n;
+      names.push(kindLabel[k] + (q ? ' ' + n + '종' : ''));
+    });
+    Object.keys(kindLabel).forEach(function (k) { scr.classList.toggle('ad-' + k, !!on[k]); });
+    scr.setAttribute('data-deco', on.deco ? Math.min(3, on.deco) : 0);
+    $('#pvApplied').textContent = names.length ? '미리보기 적용 중 · ' + names.join(' / ') : '';
+    var sig = names.join('|');
+    if (sig !== lastKinds) {
+      lastKinds = sig;
+      $$('.msg', scr).forEach(function (m) { m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); });
+    }
+  }
+
   function render() {
     $('#picked').innerHTML = labels.map(function (l) {
       return '<li><span>' + short[l[0]] + '</span><b>' + state[l[0]] + '</b></li>';
     }).join('');
     $('#out').textContent = buildText();
+    applyAddons();
     postHeight();
   }
 
