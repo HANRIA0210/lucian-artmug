@@ -360,3 +360,34 @@ b { font-weight: 700; }
 .tier2 .bubble { background: linear-gradient(135deg, #FFF4FA, #FFE3F1) !important; border: 2px solid #E8A6C8 !important; padding: 14px 22px; box-shadow: 0 0 0 4px rgba(232,166,200,.2), 0 8px 18px rgba(232,166,200,.35); }
 .tier2 .amt { color: #C9619A; font-size: 20px; }
 .tier2 .nick { color: #C9619A !important; }
+
+/* USAGE (사용 범위 안내) */
+.usage { margin: 28px 24px 0; text-align: center; }
+.usage-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+.usage-card { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 18px 14px; }
+.usage-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.usage-tbl th, .usage-tbl td { padding: 14px 6px; text-align: center; font-size: 15px; }
+.usage-tbl thead th { font-weight: 700; color: var(--text); border-bottom: 2px solid var(--lav-l); }
+.usage-tbl tbody th { font-weight: 700; color: var(--lav-d); }
+.usage-tbl tbody tr + tr th, .usage-tbl tbody tr + tr td { border-top: 1px dashed var(--line); }
+.usage-tbl th + th, .usage-tbl td, .usage-tbl tbody th { border-left: 1px solid transparent; }
+.usage-tbl tbody td:nth-child(odd), .usage-tbl thead th:nth-child(odd):not(:first-child) { background: rgba(126,98,212,.035); }
+.u-yes, .u-no { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
+.u-yes { border-radius: 50%; background: var(--lav-d); box-shadow: 0 0 0 4px rgba(126,98,212,.15); }
+.u-no { position: relative; }
+.u-no::before, .u-no::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.5px; border-radius: 2px; background: #B9B2CC; }
+.u-no::before { transform: translate(-50%, -50%) rotate(45deg); }
+.u-no::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.usage-legend { display: flex; justify-content: flex-end; gap: 14px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.usage-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.usage-legend .u-yes, .usage-legend .u-no { width: 10px; height: 10px; box-shadow: none; }
+.usage-legend .u-no::before, .usage-legend .u-no::after { width: 10px; height: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 860px) {
+  .usage { margin: 22px 16px 0; }
+  .usage-card { padding: 6px 8px 12px; }
+  .usage-tbl th, .usage-tbl td { padding: 12px 2px; font-size: 13px; }
+  .usage-tbl thead th { font-size: 12px; word-break: keep-all; }
+  .usage-tbl col:first-child, .usage-tbl tbody th { width: 22%; }
+  .u-yes { width: 14px; height: 14px; }
+}
