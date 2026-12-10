@@ -3,35 +3,32 @@
      ※ 아래 SRC 주소만 새 페이지 주소로 바꿔주세요
      ========================================================= -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Silkscreen&display=swap');
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 #qm-root{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:999999;width:206px;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;}
 #qm-root *{box-sizing:border-box;}
-.qm-box{position:relative;background:#ffffff;border:1px solid #d2d3f1;padding:0 0 14px;box-shadow:6px 6px 0 rgba(152,120,217,.12);}
-.qm-box:before{content:'';position:absolute;inset:5px;border:1px solid rgba(152,120,217,.16);pointer-events:none;}
-.qm-title{position:relative;background:linear-gradient(110deg,#3d3650,#6c5a96);color:#fff;text-align:center;padding:16px 0 13px;margin-bottom:14px;}
-.qm-title b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.32em;}
-.qm-title i{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:13px;color:#d2d3f1;margin-top:2px;}
-.qm-title:after{content:'';position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-5px;background:#ffffff;border:1px solid #9878d9;transform:rotate(45deg);}
-.qm-list{display:flex;flex-direction:column;gap:6px;padding:4px 14px 0;}
-.qm-item{position:relative;width:100%;background:#fff;border:1px solid #d2d3f1;color:#494159;font-family:inherit;font-weight:600;font-size:13px;padding:10px 0 10px 12px;cursor:pointer;transition:.18s;outline:none;}
-.qm-item:before{content:'';position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;border:1px solid #9878d9;transform:rotate(45deg);transition:.18s;}
+.qm-box{position:relative;background:#fff;border:1px solid #d2d3f1;border-radius:22px;padding:0 0 14px;box-shadow:0 12px 30px rgba(73,65,89,.14);overflow:hidden;}
+.qm-title{position:relative;background:linear-gradient(120deg,#3d3650 0%,#494159 45%,#7a68a6 100%);color:#fff;text-align:center;padding:17px 0 14px;margin-bottom:14px;overflow:hidden;}
+.qm-title:before{content:'';position:absolute;right:-14px;top:-18px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#d2d3f1 30%,#9878d9 75%,#6c5a96 100%);opacity:.9;}
+.qm-title:after{content:'';position:absolute;right:-30px;top:2px;width:96px;height:18px;border:1px solid rgba(255,255,255,.5);border-radius:50%;transform:rotate(-14deg);}
+.qm-title b{position:relative;display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.01em;}
+.qm-title i{position:relative;display:block;font-family:'Silkscreen',monospace;font-style:normal;font-size:9.5px;color:#d2d3f1;margin-top:3px;}
+.qm-list{display:flex;flex-direction:column;gap:6px;padding:0 14px;}
+.qm-item{width:100%;background:#fff;border:1px solid #d2d3f1;border-radius:999px;color:#494159;font-family:inherit;font-weight:700;font-size:13px;padding:10px 0;cursor:pointer;transition:.18s;outline:none;}
 .qm-item:hover{background:#494159;border-color:#494159;color:#fff;}
-.qm-item:hover:before{background:#fff;border-color:#fff;}
-.qm-page{display:flex;align-items:center;justify-content:center;gap:14px;margin:11px 0 10px;color:#9878d9;font-family:'Cinzel',serif;font-size:12px;font-weight:600;}
+.qm-page{display:flex;align-items:center;justify-content:center;gap:14px;margin:11px 0 10px;color:#9878d9;font-family:'Silkscreen',monospace;font-size:11px;}
 .qm-page span.nav{cursor:pointer;font-size:13px;padding:2px 6px;user-select:none;color:#b4aed0;transition:.15s;}
 .qm-page span.nav:hover{color:#9878d9;}
-.qm-contact{display:block;width:calc(100% - 28px);margin:0 14px;background:#9878d9;border:none;color:#fff;font-family:inherit;font-weight:700;font-size:14px;padding:12px 0;cursor:pointer;box-shadow:3px 3px 0 #494159;transition:.15s;outline:none;}
-.qm-contact:hover{background:#7f60c6;}
-.qm-contact:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #494159;}
-.qm-top{text-align:center;margin-top:12px;color:#9a94ad;font-family:'Cinzel',serif;font-size:11px;font-weight:600;cursor:pointer;letter-spacing:.25em;}
+.qm-contact{display:block;width:calc(100% - 28px);margin:0 14px;background:linear-gradient(120deg,#3d3650 0%,#494159 45%,#7a68a6 100%);border:none;border-radius:999px;color:#fff;font-family:inherit;font-weight:800;font-size:14px;padding:12px 0;cursor:pointer;box-shadow:0 8px 18px rgba(73,65,89,.25);transition:.15s;outline:none;}
+.qm-contact:hover{filter:brightness(1.12);}
+.qm-top{text-align:center;margin-top:12px;color:#9a94ad;font-family:'Silkscreen',monospace;font-size:10px;cursor:pointer;}
 .qm-top:hover{color:#9878d9;}
 @media(max-width:1400px){#qm-root{display:none;}}
 </style>
 
 <div id="qm-root">
   <div class="qm-box">
-    <div class="qm-title"><b>QUICK MENU</b><i>Lucian's Atelier</i></div>
+    <div class="qm-title"><b>Quick Menu.</b><i>LUCIAN DESIGN</i></div>
     <div class="qm-list" id="qm-list"></div>
     <div class="qm-page">
       <span class="nav" id="qm-prev">❮</span>
