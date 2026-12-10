@@ -395,7 +395,9 @@ textarea{resize:vertical;min-height:82px;}
           </div>
 
           <div class="sub" id="s_cafe">
-            <div class="sub-t">팬카페(카페 대문) 세부</div>
+            <div class="sub-t">팬카페 세부</div>
+            <div class="lbl">종류</div>
+            <div class="radios" style="margin-bottom:10px;"><label><input type="radio" name="ctype" value="팬카페 타이틀 디자인">팬카페 타이틀 디자인</label><label><input type="radio" name="ctype" value="팬카페 대문 디자인">팬카페 대문 디자인</label><label><input type="radio" name="ctype" value="팬카페 타이틀&amp;대문 set">팬카페 타이틀&amp;대문 set</label></div>
             <input id="f_banner" type="text" placeholder="링크 배너 종류 — 치지직, 트위터, 디스코드 등" style="margin-bottom:10px;">
             <div class="lbl">유튜브 영역</div>
             <div class="radios"><label><input type="radio" name="cyt" value="유튜브 영역 있음">있음</label><label><input type="radio" name="cyt" value="유튜브 영역 없음">없음</label></div>
@@ -541,7 +543,7 @@ function build(){
     if(pt==='기타 포스터'){s+=' / 내용: '+(v('f_petc')||'-');}
     L.push(s);}
   if(ts.indexOf('캐릭터 시트')>-1){L.push('   - 캐릭터 시트 / 방향: '+(rad('csheet')||'(미선택)'));}
-  if(ts.indexOf('팬카페')>-1){L.push('   - 팬카페 / 링크배너: '+(v('f_banner')||'-')+' / 유튜브영역: '+(rad('cyt')||'(미선택)'));}
+  if(ts.indexOf('팬카페')>-1){L.push('   - 팬카페 / 종류: '+(rad('ctype')||'(미선택)')+' / 링크배너: '+(v('f_banner')||'-')+' / 유튜브영역: '+(rad('cyt')||'(미선택)'));}
   if(ts.indexOf('치지직 패널')>-1){L.push('   - 치지직 패널 / 필요 종류: '+(v('f_panel')||'-'));}
   if(ts.indexOf('스케줄표')>-1){L.push('   - 스케줄표 / 디자인: '+(rad('sch')||'(미선택)'));}
   if(ts.indexOf('기타')>-1){L.push('   - 기타 / '+(v('f_etc')||'-'));}
