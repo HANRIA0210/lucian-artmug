@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucian · Design Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<style>
+/* =========================================================
+   루시안 디자인 커미션 상세페이지
+   - 로맨스판타지 × 기하학 도형
+   - 내용 수정은 맨 아래 <script> 의 "★ 데이터" 블록에서
+   ========================================================= */
+:root{
+  --ink:#1c2050;      /* 본문 남색 */
+  --ink2:#4a4f7a;
+  --mute:#8a8fb3;
+  --blue:#2f4bff;     /* 코발트 포인트 */
+  --blue-d:#1f33c9;
+  --blue-l:#e9ecff;
+  --paper:#fbfaf6;
+  --field:#f4f5fd;
+  --line:#cfd5f5;
+  --gold:#b8995a;
+  --rose:#c8486e;
+  --rose-l:#fdf1f4;
+  --night1:#12143a;
+  --night2:#2a2f7c;
+  --serif-en:'Cormorant Garamond',serif;
+  --cap:'Cinzel',serif;
+  --serif-ko:'MaruBuri','Noto Serif KR',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);background:transparent;color:var(--ink);line-height:1.6;padding:20px 12px 60px;-webkit-font-smoothing:antialiased;}
+.wrap{position:relative;max-width:900px;width:100%;margin:0 auto;background:var(--paper);
+  background-image:
+    linear-gradient(rgba(47,75,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,75,255,.045) 1px,transparent 1px);
+  background-size:28px 28px;
+  border:1px solid var(--line);padding:46px 0 46px;overflow:hidden;}
+.wrap:before{content:'';position:absolute;inset:8px;border:1px solid rgba(47,75,255,.18);pointer-events:none;}
+.inner{position:relative;padding:0 34px;z-index:1;}
+svg.i{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.12em;}
+
+/* ---------- 배경 장식 ---------- */
+.deco{position:absolute;pointer-events:none;color:var(--blue);z-index:0;}
+.deco.s1{top:320px;left:14px;font-size:22px;opacity:.55;}
+.deco.s2{top:1040px;right:16px;font-size:30px;opacity:.4;}
+.deco.s3{top:1900px;left:18px;font-size:16px;opacity:.5;}
+.deco.s4{top:2600px;right:20px;font-size:24px;opacity:.45;}
+.deco.ring{width:180px;height:180px;border:1px solid rgba(47,75,255,.16);border-radius:50%;}
+.deco.ring:after{content:'';position:absolute;inset:18px;border:1px dashed rgba(47,75,255,.18);border-radius:50%;}
+.deco.r1{top:1300px;left:-90px;}
+.deco.r2{top:2250px;right:-90px;}
+
+/* ---------- 섹션 헤더 ---------- */
+.sh{display:flex;align-items:center;gap:16px;margin:54px 0 22px;}
+.sh:first-child{margin-top:0;}
+.sh-no{flex:0 0 auto;position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--cap);font-weight:700;font-size:15px;color:var(--blue);}
+.sh-no:before{content:'';position:absolute;inset:7px;border:1.5px solid var(--blue);transform:rotate(45deg);}
+.sh-no:after{content:'';position:absolute;inset:0;border:1px solid rgba(47,75,255,.25);border-radius:50%;}
+.sh-txt{flex:0 0 auto;}
+.sh-en{font-family:var(--serif-en);font-style:italic;font-size:15px;color:var(--blue);letter-spacing:.04em;line-height:1.1;}
+.sh h2{font-family:var(--serif-ko);font-weight:700;font-size:23px;color:var(--ink);line-height:1.3;}
+.sh-line{flex:1;height:1px;background:linear-gradient(90deg,var(--blue),rgba(47,75,255,.1));position:relative;}
+.sh-line:after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border:1px solid var(--blue);transform:rotate(45deg);background:var(--paper);}
+
+/* ---------- 공통 카드 (모서리 브라켓) ---------- */
+.card-g{position:relative;background:#fff;border:1px solid var(--line);padding:22px 22px;margin-bottom:14px;}
+.card-g.br:before,.card-g.br:after{content:'';position:absolute;width:14px;height:14px;border:2px solid var(--blue);pointer-events:none;}
+.card-g.br:before{top:-5px;left:-5px;border-right:none;border-bottom:none;}
+.card-g.br:after{bottom:-5px;right:-5px;border-left:none;border-top:none;}
+.card-t{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--serif-ko);font-weight:700;font-size:14.5px;color:var(--blue);margin-bottom:10px;text-align:center;}
+.card-t svg{font-size:11px;flex:0 0 auto;}
+
+/* ---------- 공지 ---------- */
+.notice{text-align:center;}
+.notice .warn{color:var(--rose);font-weight:700;font-size:14.5px;line-height:2.05;}
+.notice .p{font-size:12.8px;color:var(--ink2);margin-top:14px;padding-top:14px;line-height:1.85;border-top:1px dashed var(--line);}
+
+.slot-wrap{display:flex;gap:12px;margin-bottom:14px;}
+.slot{flex:1;text-align:center;padding:18px 10px 16px;}
+.slot h4{font-family:var(--serif-ko);font-size:14.5px;font-weight:700;margin-bottom:3px;}
+.slot .en{font-family:var(--cap);font-size:9.5px;letter-spacing:.3em;color:var(--mute);margin-bottom:10px;}
+.slot .dots{display:flex;justify-content:center;gap:9px;color:var(--blue);font-size:21px;min-height:24px;}
+.slot .dots .off{color:transparent;}
+.slot .dots .off svg{stroke:var(--blue);stroke-width:1.4px;fill:none;}
+.slot .leg{font-size:11px;color:var(--mute);margin-top:9px;display:flex;justify-content:center;gap:12px;}
+.slot .leg span{display:inline-flex;align-items:center;gap:4px;}
+.slot .leg .o svg{fill:none;stroke:var(--blue);stroke-width:2px;}
+.slot .leg svg{color:var(--blue);}
+
+.notice-img-wrap{margin:0 0 14px;}
+.notice-img-wrap img{width:100%;height:auto;display:block;border:1px solid var(--line);}
+
+.info{text-align:center;font-size:12.8px;color:var(--ink2);line-height:1.9;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.two .card-g{margin-bottom:0;}
+
+/* ---------- 견적 계산기 ---------- */
+.lead{text-align:center;font-size:12.8px;color:var(--mute);margin-bottom:20px;line-height:1.75;}
+.calc-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.calc-chip{position:relative;padding:10px 18px 10px 26px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer;transition:.15s;}
+.calc-chip:before{content:'';position:absolute;left:11px;top:50%;width:6px;height:6px;margin-top:-3px;border:1px solid var(--blue);transform:rotate(45deg);transition:.15s;}
+.calc-chip:hover{border-color:var(--blue);color:var(--blue);}
+.calc-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.calc-chip.on:before{background:#fff;border-color:#fff;}
+.calc-chip .badge{position:absolute;top:-9px;right:-7px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;}
+.calc-chip .badge:before{content:'';position:absolute;inset:3px;background:var(--rose);transform:rotate(45deg);z-index:-1;}
+.calc-chip .badge{z-index:1;}
+.calc-panel{position:relative;background:#fff;border:1px solid var(--line);padding:56px 24px 24px;margin-top:22px;}
+.calc-panel:before{content:'';position:absolute;inset:5px;border:1px solid rgba(47,75,255,.12);pointer-events:none;}
+.calc-panel-tab{position:absolute;top:-1px;left:-1px;background:var(--ink);color:#fff;font-family:var(--serif-ko);font-weight:700;font-size:13.5px;padding:9px 22px 9px 34px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);}
+.calc-panel-tab:before{content:'';position:absolute;left:15px;top:50%;width:6px;height:6px;margin-top:-3px;background:#fff;transform:rotate(45deg);}
+.calc-body{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;}
+.ci{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--ink);position:relative;user-select:none;}
+.ci .dot{width:15px;height:15px;border:1.5px solid #b9c1ee;transform:rotate(45deg);flex-shrink:0;position:relative;transition:.15s;margin:0 3px;}
+.ci.on .dot{border-color:var(--blue);background:var(--blue);}
+.ci.on .dot:after{content:'';position:absolute;inset:3.5px;background:#fff;}
+.ci .price{font-family:var(--serif-en);font-weight:600;font-size:15px;color:var(--blue);}
+.ci .tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid var(--blue);border-radius:50%;color:var(--blue);font-family:var(--serif-en);font-style:italic;font-size:12px;font-weight:600;cursor:help;position:relative;}
+.ci-tipbox{position:absolute;bottom:155%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--sans);font-style:normal;font-weight:400;font-size:12px;line-height:1.55;padding:9px 13px;width:max-content;max-width:230px;z-index:50;opacity:0;pointer-events:none;transition:.15s;box-shadow:0 8px 20px rgba(28,32,80,.25);text-align:left;white-space:normal;}
+.ci-tipbox:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);}
+.ci .tip:hover .ci-tipbox,.ci.tipopen .ci-tipbox{opacity:1;}
+.ci-etc input{width:64px;padding:6px 8px;border:1px solid var(--line);background:var(--field);font-family:inherit;font-size:13px;text-align:center;color:var(--ink);}
+.ci-etc input:focus{outline:none;border-color:var(--blue);background:#fff;}
+.ci-etc .unit{font-size:12.5px;color:var(--mute);}
+.calc-total{position:sticky;bottom:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,var(--night1),var(--night2));color:#fff;padding:16px 24px;margin-top:16px;box-shadow:0 10px 24px rgba(28,32,80,.28);}
+.calc-total:before{content:'';position:absolute;inset:4px;border:1px solid rgba(255,255,255,.22);pointer-events:none;}
+.calc-total .tl{display:flex;align-items:center;gap:9px;font-family:var(--serif-ko);font-weight:700;font-size:17px;}
+.calc-total .tl small{font-family:var(--cap);font-size:10px;letter-spacing:.3em;color:#aab3ff;font-weight:600;}
+.calc-total .tl svg{color:#c9cfff;font-size:14px;}
+.calc-total #calcTotal{font-family:var(--serif-en);font-weight:600;font-size:26px;letter-spacing:.02em;}
+.foot{text-align:center;font-size:11.5px;color:var(--mute);margin-top:12px;line-height:1.6;}
+
+/* ---------- 신청양식 ---------- */
+.form-card{position:relative;background:#fff;border:1px solid var(--line);}
+.form-head{position:relative;background:linear-gradient(110deg,var(--night1),var(--night2));color:#fff;padding:24px 26px;overflow:hidden;}
+.form-head:after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.04),0 0 0 19px rgba(255,255,255,.14);}
+.form-head .en{font-family:var(--cap);font-size:10px;letter-spacing:.35em;color:#aab3ff;}
+.form-head h3{font-family:var(--serif-ko);font-size:21px;font-weight:700;margin:3px 0 4px;}
+.form-head p{font-size:12.8px;color:#d9ddff;}
+.form-body{padding:24px 24px 26px;}
+.refund{position:relative;background:var(--rose-l);border:1px solid #f1cdd8;padding:18px 18px;margin-bottom:26px;font-size:12.6px;color:#8f3e57;line-height:1.9;text-align:center;}
+.refund .t{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--serif-ko);font-weight:700;font-size:13.5px;color:var(--rose);margin-bottom:6px;}
+.refund .t svg{font-size:10px;}
+.sec{margin-bottom:24px;}
+.sec-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-weight:700;font-size:15px;margin-bottom:11px;color:var(--ink);}
+.sec-t .n{font-family:var(--cap);font-weight:700;font-size:13px;color:var(--blue);letter-spacing:.06em;}
+.sec-t .hint{font-size:12px;color:var(--mute);font-weight:400;}
+.sec-t .hint.em{color:var(--rose);font-weight:600;}
+input[type=text],textarea{width:100%;padding:11px 13px;border:1px solid var(--line);font-size:14px;color:var(--ink);font-family:inherit;background:var(--field);transition:.15s;border-radius:0;}
+input[type=text]::placeholder,textarea::placeholder{color:#a6abc9;}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:3px 3px 0 var(--blue-l);}
+textarea{resize:vertical;min-height:82px;}
+.row{display:flex;gap:8px;}
+.row>*{flex:1;min-width:0;}
+.row3{display:flex;gap:9px;}
+.row3 .c-long{flex:2;}
+.row3 .c-short{flex:1;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);cursor:pointer;font-size:14px;background:#fff;user-select:none;transition:.15s;}
+.chip:hover{border-color:var(--blue);}
+.chip input{appearance:none;-webkit-appearance:none;width:12px;height:12px;border:1.5px solid #b9c1ee;transform:rotate(45deg);margin:0 2px;cursor:pointer;transition:.15s;}
+.chip input:checked{background:var(--blue);border-color:var(--blue);}
+.chip:has(input:checked){border-color:var(--blue);background:var(--blue-l);color:var(--blue-d);font-weight:600;}
+.sub{display:none;position:relative;background:var(--field);border-left:2px solid var(--blue);padding:14px 16px;margin-top:10px;}
+.sub-t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--blue);margin-bottom:9px;}
+.sub-t:before{content:'';width:6px;height:6px;background:var(--blue);transform:rotate(45deg);}
+.lbl{font-size:12.5px;color:var(--ink2);margin-bottom:6px;}
+.radios{display:flex;gap:16px;flex-wrap:wrap;}
+.radios label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;}
+.radios input{appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1.5px solid #b9c1ee;border-radius:50%;cursor:pointer;position:relative;flex-shrink:0;background:#fff;}
+.radios input:checked{border-color:var(--blue);}
+.radios input:checked:after{content:'';position:absolute;inset:3px;background:var(--blue);transform:rotate(45deg);}
+.row-dl{display:flex;gap:9px;align-items:stretch;}
+.row-dl #f_dl{flex:1;}
+.chip-fast{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;white-space:nowrap;padding:10px 14px;border:1px solid #f1bccb;background:var(--rose-l);color:var(--rose);font-size:13px;font-weight:600;cursor:pointer;}
+.chip-fast input{appearance:none;-webkit-appearance:none;width:12px;height:12px;border:1.5px solid var(--rose);transform:rotate(45deg);margin:0 2px;cursor:pointer;}
+.chip-fast input:checked{background:var(--rose);}
+.onair-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.onair-row #f_onair_etc{flex:1;min-width:200px;margin:0;}
+.btns{display:flex;gap:10px;margin-top:6px;}
+#copyBtn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;border:none;padding:16px;font-size:16px;font-weight:700;cursor:pointer;font-family:var(--serif-ko);position:relative;transition:.15s;box-shadow:4px 4px 0 var(--ink);}
+#copyBtn:hover{background:var(--blue-d);}
+#copyBtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
+#copyBtn svg{font-size:13px;}
+#resetBtn{flex:0 0 auto;background:#fff;color:var(--mute);border:1px solid var(--line);padding:16px 24px;font-size:15px;cursor:pointer;font-family:inherit;}
+#resetBtn:hover{color:var(--ink);border-color:var(--ink2);}
+#msg{text-align:center;font-size:14px;color:var(--blue);font-weight:600;margin-top:14px;min-height:20px;}
+
+/* ---------- 작업물 ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px;}
+.tab{position:relative;padding:8px 15px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:13.5px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap;transition:.15s;}
+.tab:hover{border-color:var(--blue);color:var(--blue);}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff;padding-left:27px;}
+.tab.on:before{content:'';position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;background:#fff;transform:rotate(45deg);}
+.grid{column-gap:12px;column-count:4;}
+.card{break-inside:avoid;margin-bottom:12px;overflow:hidden;cursor:pointer;background:#fff;border:1px solid var(--line);padding:5px;position:relative;display:block;transition:.2s;}
+.card:hover{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue-l);}
+.card .im{overflow:hidden;}
+.card img{width:100%;display:block;transition:.35s;}
+.card:hover img{transform:scale(1.04);}
+.card .cap{position:absolute;left:5px;right:5px;bottom:5px;padding:20px 10px 8px;background:linear-gradient(to top,rgba(18,20,58,.78),transparent);color:#fff;font-size:11.5px;font-family:var(--cap);letter-spacing:.12em;opacity:0;transition:.2s;}
+.card:hover .cap{opacity:1;}
+
+/* 라이트박스: iframe 부모 화면 정중앙에 뜨도록 absolute + 동적 top/height */
+#lb{display:none;position:absolute;left:0;width:100%;top:0;height:100vh;z-index:99999;background:rgba(14,16,46,.94);align-items:center;justify-content:center;}
+#lb.show{display:flex;}
+#lb:before{content:'';position:absolute;inset:16px;border:1px solid rgba(255,255,255,.14);pointer-events:none;}
+#lbImg{max-width:88%;max-height:82%;object-fit:contain;box-shadow:0 12px 44px rgba(0,0,0,.55);user-select:none;outline:1px solid rgba(255,255,255,.25);outline-offset:6px;}
+.lb-x{position:absolute;top:24px;right:26px;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transform:rotate(45deg);}
+.lb-x span{transform:rotate(-45deg);display:block;line-height:1;}
+.lb-x:hover{background:rgba(255,255,255,.14);}
+.lb-arrow{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.lb-arrow:hover{background:rgba(255,255,255,.14);}
+#lbPrev{left:26px;} #lbNext{right:26px;}
+.lb-meta{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;font-size:12.5px;padding:6px 18px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);letter-spacing:.05em;}
+.lb-meta b{color:#b9c2ff;font-weight:600;}
+
+/* ---------- 마무리 ---------- */
+.ending{text-align:center;margin-top:46px;color:var(--blue);}
+.ending .orn{display:flex;align-items:center;justify-content:center;gap:10px;}
+.ending .orn i{display:block;width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--blue));}
+.ending .orn i:last-child{transform:scaleX(-1);}
+.ending p{font-family:var(--cap);font-size:10.5px;letter-spacing:.4em;color:var(--mute);margin-top:10px;}
+
+/* ---------- 반응형 ---------- */
+@media(max-width:900px){.grid{column-count:3;}}
+@media(max-width:680px){
+  .inner{padding:0 18px;}
+  .two{grid-template-columns:1fr;}
+  .sh{gap:12px;margin-top:46px;}
+  .sh-no{width:44px;height:44px;font-size:13px;}
+  .sh h2{font-size:20px;}
+  .calc-chip{padding:9px 14px 9px 24px;font-size:13px;}
+  .calc-panel{padding:52px 16px 20px;}
+  .calc-total{padding:14px 18px;}
+  .calc-total #calcTotal{font-size:22px;}
+  .form-body{padding:20px 16px 22px;}
+  .row3,.row-dl{flex-direction:column;}
+  .onair-row #f_onair_etc{flex:1 1 100%;}
+}
+@media(max-width:600px){
+  .grid{column-count:2;}
+  .slot-wrap{gap:8px;}
+  .lb-arrow{width:40px;height:40px;}#lbPrev{left:10px;}#lbNext{right:10px;}
+  .lb-x{top:18px;right:18px;}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="st4" viewBox="0 0 24 24"><path d="M12 0C12.7 7.2 16.8 11.3 24 12C16.8 12.7 12.7 16.8 12 24C11.3 16.8 7.2 12.7 0 12C7.2 11.3 11.3 7.2 12 0Z"/></symbol>
+  <symbol id="dia" viewBox="0 0 24 24"><path d="M12 1L23 12L12 23L1 12Z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <!-- 배경 장식 -->
+  <div class="deco s1"><svg class="i"><use href="#st4"/></svg></div>
+  <div class="deco s2"><svg class="i"><use href="#st4"/></svg></div>
+  <div class="deco s3"><svg class="i"><use href="#st4"/></svg></div>
+  <div class="deco s4"><svg class="i"><use href="#st4"/></svg></div>
+  <div class="deco ring r1"></div>
+  <div class="deco ring r2"></div>
+
+
+  <div class="inner">
+
+    <!-- ===== I. 공지사항 ===== -->
+    <div class="sh" id="sec-notice">
+      <div class="sh-no">I</div>
+      <div class="sh-txt"><p class="sh-en">Notice</p><h2>공지사항</h2></div>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="card-g br notice">
+      <div class="warn" id="tx-noticeWarn"></div>
+      <div class="p" id="tx-noticeP"></div>
+    </div>
+
+    <div class="slot-wrap">
+      <div class="card-g slot">
+        <h4>운영 슬롯</h4><p class="en">REGULAR SLOT</p>
+        <div class="dots" id="slot-operate"></div>
+        <div class="leg"><span class="o"><svg class="i"><use href="#st4"/></svg>비었음</span><span><svg class="i"><use href="#st4"/></svg>진행중</span></div>
+      </div>
+      <div class="card-g slot">
+        <h4>빠른 마감 슬롯</h4><p class="en">EXPRESS SLOT</p>
+        <div class="dots" id="slot-fast"></div>
+        <div class="leg"><span class="o"><svg class="i"><use href="#st4"/></svg>비었음</span><span><svg class="i"><use href="#st4"/></svg>진행중</span></div>
+      </div>
+    </div>
+
+    <div class="notice-img-wrap" id="noticeImgWrap" style="display:none">
+      <img id="noticeImg" alt="공지 이미지" onerror="this.parentNode.style.display='none'">
+    </div>
+
+    <div class="two">
+      <div class="card-g">
+        <div class="card-t"><svg class="i"><use href="#dia"/></svg><span id="tx-estTitle"></span></div>
+        <div class="info" id="tx-estBody"></div>
+      </div>
+      <div class="card-g">
+        <div class="card-t"><svg class="i"><use href="#dia"/></svg><span id="tx-faqTitle"></span></div>
+        <div class="info" id="tx-faqBody"></div>
+      </div>
+    </div>
+
+    <!-- ===== II. 견적 계산기 ===== -->
+    <div class="sh" id="sec-calc">
+      <div class="sh-no">II</div>
+      <div class="sh-txt"><p class="sh-en">Estimate</p><h2>견적 계산기</h2></div>
+      <div class="sh-line"></div>
+    </div>
+    <p class="lead">카테고리를 고르고 필요한 항목을 선택하면 예상 견적이 자동으로 계산됩니다.<br>각 항목의 <b style="font-family:var(--serif-en);font-style:italic;color:var(--blue)">i</b> 에 마우스를 올리면(모바일은 탭) 상세 설명이 나와요.</p>
+    <div class="calc-chips" id="calcChips"></div>
+    <div class="calc-panel">
+      <div class="calc-panel-tab" id="calcTab"></div>
+      <div class="calc-body" id="calcBody"></div>
+    </div>
+    <div class="calc-total">
+      <span class="tl"><svg class="i"><use href="#st4"/></svg>예상 견적 <small>TOTAL</small></span>
+      <span id="calcTotal">0원</span>
+    </div>
+    <p class="foot">※ 저작권 양도 등 일부 항목은 별도 문의가 필요해요. 패키지·묶음가는 문의 시 확정됩니다.</p>
+
+    <!-- ===== III. 신청양식 ===== -->
+    <div class="sh" id="sec-form">
+      <div class="sh-no">III</div>
+      <div class="sh-txt"><p class="sh-en">Application</p><h2>신청양식</h2></div>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-head">
+        <p class="en">ORDER FORM</p>
+        <h3 id="tx-headTitle"></h3>
+        <p id="tx-headP"></p>
+      </div>
+      <div class="form-body">
+        <div class="refund">
+          <div class="t"><svg class="i"><use href="#dia"/></svg>환불 및 수정 안내<svg class="i"><use href="#dia"/></svg></div>
+          <div id="tx-refund"></div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">01</span>방송 정보</div>
+          <div class="row3">
+            <input id="f_ch" class="c-long" type="text" placeholder="방송국(채널) 주소 (없으면 닉네임)">
+            <input id="f_kr" class="c-short" type="text" placeholder="활동명(한글)">
+            <input id="f_en" class="c-short" type="text" placeholder="활동명(영문)">
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">02</span>신청 디자인 종류<span class="hint">복수 선택 · 체크하면 세부칸이 열려요</span></div>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" class="ty" value="포스터" data-sub="s_poster">포스터</label>
+            <label class="chip"><input type="checkbox" class="ty" value="캐릭터 시트" data-sub="s_charsheet">캐릭터 시트</label>
+            <label class="chip"><input type="checkbox" class="ty" value="팬카페" data-sub="s_cafe">팬카페</label>
+            <label class="chip"><input type="checkbox" class="ty" value="쇼츠 프레임">쇼츠 프레임</label>
+            <label class="chip"><input type="checkbox" class="ty" value="치지직 패널" data-sub="s_panel">치지직 패널</label>
+            <label class="chip"><input type="checkbox" class="ty" value="스케줄표" data-sub="s_sch">스케줄표</label>
+            <label class="chip"><input type="checkbox" class="ty" value="로고">로고</label>
+            <label class="chip"><input type="checkbox" class="ty" value="유튜브 배너">유튜브 배너</label>
+            <label class="chip"><input type="checkbox" class="ty" value="기타" data-sub="s_etc">기타</label>
+          </div>
+
+          <div class="sub" id="s_poster">
+            <div class="sub-t">포스터 세부</div>
+            <div class="lbl">유형 선택</div>
+            <div class="radios" style="margin-bottom:9px;">
+              <label><input type="radio" name="ptype" value="버츄얼 공개 포스터" data-pt="rt">버츄얼 공개 포스터</label>
+              <label><input type="radio" name="ptype" value="기타 포스터" data-pt="etc">기타</label>
+            </div>
+            <div id="pt_rt" style="display:none;">
+              <div class="row"><input id="f_rtnum" type="text" placeholder="RT 수"><input id="f_rtarea" type="text" placeholder="이미지 공개 영역"></div>
+            </div>
+            <div id="pt_etc" style="display:none;">
+              <input id="f_petc" type="text" placeholder="원하시는 포스터 종류 및 내용(RT이벤트이며, 100rt당 싸이버거1개 경품이 있습니다. 등)을 적어주세요">
+            </div>
+          </div>
+
+          <div class="sub" id="s_charsheet">
+            <div class="sub-t">캐릭터 시트 세부</div>
+            <div class="lbl">방향</div>
+            <div class="radios"><label><input type="radio" name="csheet" value="세로형">세로형</label><label><input type="radio" name="csheet" value="가로형">가로형</label></div>
+          </div>
+
+          <div class="sub" id="s_cafe">
+            <div class="sub-t">팬카페(카페 대문) 세부</div>
+            <input id="f_banner" type="text" placeholder="링크 배너 종류 — 치지직, 트위터, 디스코드 등" style="margin-bottom:10px;">
+            <div class="lbl">유튜브 영역</div>
+            <div class="radios"><label><input type="radio" name="cyt" value="유튜브 영역 있음">있음</label><label><input type="radio" name="cyt" value="유튜브 영역 없음">없음</label></div>
+          </div>
+
+          <div class="sub" id="s_panel">
+            <div class="sub-t">치지직 패널 세부</div>
+            <input id="f_panel" type="text" placeholder="필요한 종류 — 유튜브, 팬카페, 트위터, 팬심 등">
+          </div>
+
+          <div class="sub" id="s_sch">
+            <div class="sub-t">스케줄표 세부</div>
+            <div class="lbl">선호 디자인</div>
+            <div class="radios"><label><input type="radio" name="sch" value="가로형 디자인">가로형</label><label><input type="radio" name="sch" value="네모 박스형 디자인">네모 박스형</label></div>
+          </div>
+
+          <div class="sub" id="s_etc">
+            <div class="sub-t">기타 디자인 세부</div>
+            <input id="f_etc" type="text" placeholder="원하시는 디자인을 적어주세요">
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">03</span>희망 마감일</div>
+          <div class="row-dl">
+            <input id="f_dl" type="text" placeholder="예) 8월 10일까지 (기본 15일 마감)">
+            <label class="chip-fast"><input type="checkbox" id="f_fast">빠른 마감 (추가금 발생)</label>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">04</span>컨셉 설명</div>
+          <textarea id="f_concept" placeholder="예) 분홍·보라 위주 귀엽고 키치한 느낌, 체리 아이콘 / 캐릭터 컨셉·생김새 등"></textarea>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">05</span>자료 전달<span class="hint em">공유 설정된 '구글 드라이브' 링크로 전달 주세요!</span></div>
+          <input id="f_file" type="text" placeholder="버츄얼 이미지, 사용 일러스트, 레퍼런스 등 '공유' 설정된 '구글 드라이브 링크'로 전달해주세요.">
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">06</span>방송 송출 동의</div>
+          <div class="radios onair-row">
+            <label><input type="radio" name="onair" value="방송에서 작업 가능">방송에서 작업 가능</label>
+            <label><input type="radio" name="onair" value="방송에서 작업 불가능">방송에서 작업 불가능</label>
+            <label><input type="radio" name="onair" value="기타">기타</label>
+            <input id="f_onair_etc" type="text" placeholder="버츄얼 이미지 가리고 방송해 주세요 등 요청 가능합니다." style="display:none;">
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-t"><span class="n">07</span>포트폴리오 업로드<span class="hint">작업 완료 후 평균 2주 후 업로드합니다.</span></div>
+          <input id="f_pf" type="text" placeholder="예) 완료 후 자유롭게 / 특정일 이후 가능">
+        </div>
+
+        <div class="btns">
+          <button id="copyBtn"><svg class="i"><use href="#st4"/></svg>복사하기</button>
+          <button id="resetBtn">초기화</button>
+        </div>
+        <div id="msg"></div>
+      </div>
+    </div>
+
+    <!-- ===== IV. 작업물 ===== -->
+    <div class="sh" id="sec-gallery">
+      <div class="sh-no">IV</div>
+      <div class="sh-txt"><p class="sh-en">Portfolio</p><h2>작업물</h2></div>
+      <div class="sh-line"></div>
+    </div>
+    <p class="lead">각 항목당 위(예전 작업물) ~ 아래(최신 작업물) 순으로 업로드되어 있습니다.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="ending">
+      <div class="orn"><i></i><svg class="i"><use href="#st4"/></svg><i></i></div>
+      <p>THANK YOU · LUCIAN</p>
+    </div>
+
+  </div>
+</div>
+
+<div id="lb">
+  <button class="lb-x" id="lbClose" aria-label="닫기"><span>&times;</span></button>
+  <button class="lb-arrow" id="lbPrev" aria-label="이전">&#10094;</button>
+  <img id="lbImg" alt="">
+  <button class="lb-arrow" id="lbNext" aria-label="다음">&#10095;</button>
+  <div class="lb-meta"><b id="lbCat"></b> &nbsp;·&nbsp; <span id="lbIdx"></span></div>
+</div>
+
+<script>
+/* 내용은 data.json 에서 불러와요 (수정은 admin.html 에서) */
+var SLOTS={operate:[],fast:[]}, NOTICE_IMG='', TEXTS={}, CALC=[], CATS=[], ITEMS=[];
+
+
+var $=function(id){return document.getElementById(id);};
+function v(id){var e=$(id);return e?e.value.trim():'';}
+function rad(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+var STAR='<svg class="i"><use href="#st4"/></svg>';
+
+/* ---------- 문구·슬롯·공지 이미지 ---------- */
+function applyBasics(){
+  var map={noticeWarn:'tx-noticeWarn',noticeP:'tx-noticeP',estTitle:'tx-estTitle',estBody:'tx-estBody',faqTitle:'tx-faqTitle',faqBody:'tx-faqBody',refund:'tx-refund',headTitle:'tx-headTitle',headP:'tx-headP'};
+  for(var k in map){ if(TEXTS[k]!=null){ var e=$(map[k]); if(e) e.innerHTML=TEXTS[k]; } }
+  function dots(a){return (a||[]).map(function(x){return '<span class="'+(x==='on'?'on':'off')+'">'+STAR+'</span>';}).join('');}
+  function dotsB(a){return (a||[]).map(function(x){return (x===true||x==='on')?'on':'off';});}
+  $('slot-operate').innerHTML=dots(dotsB(SLOTS.operate));
+  $('slot-fast').innerHTML=dots(dotsB(SLOTS.fast));
+  if(NOTICE_IMG){ $('noticeImg').src=NOTICE_IMG; $('noticeImgWrap').style.display=''; }
+  else { $('noticeImgWrap').style.display='none'; }
+}
+
+/* ---------- 신청양식 ---------- */
+document.querySelectorAll('.ty').forEach(function(cb){
+  cb.addEventListener('change',function(){
+    var s=cb.getAttribute('data-sub'); if(!s)return;
+    $(s).style.display=cb.checked?'block':'none';
+  });
+});
+document.querySelectorAll('input[name="ptype"]').forEach(function(r){
+  r.addEventListener('change',function(){
+    var k=r.getAttribute('data-pt');
+    $('pt_rt').style.display=(k==='rt')?'block':'none';
+    $('pt_etc').style.display=(k==='etc')?'block':'none';
+  });
+});
+document.querySelectorAll('input[name="onair"]').forEach(function(r){
+  r.addEventListener('change',function(){
+    $('f_onair_etc').style.display=(rad('onair')==='기타')?'block':'none';
+  });
+});
+
+function build(){
+  var NL=String.fromCharCode(10);
+  var L=['[ 디자인 신청 양식 ]',''];
+  L.push('1. 방송 정보');
+  L.push('   - 채널 주소: '+(v('f_ch')||'(미작성)'));
+  L.push('   - 활동명(한글): '+(v('f_kr')||'(미작성)'));
+  L.push('   - 활동명(영문): '+(v('f_en')||'(미작성)'));
+  var ts=[]; document.querySelectorAll('.ty:checked').forEach(function(c){ts.push(c.value);});
+  L.push('2. 신청 디자인: '+(ts.length?ts.join(', '):'(미선택)'));
+  if(ts.indexOf('포스터')>-1){var pt=rad('ptype');var s='   - 포스터 / 유형: '+(pt||'(미선택)');
+    if(pt==='버츄얼 공개 포스터'){s+=' / RT수: '+(v('f_rtnum')||'-')+' / 공개영역: '+(v('f_rtarea')||'-');}
+    if(pt==='기타 포스터'){s+=' / 내용: '+(v('f_petc')||'-');}
+    L.push(s);}
+  if(ts.indexOf('캐릭터 시트')>-1){L.push('   - 캐릭터 시트 / 방향: '+(rad('csheet')||'(미선택)'));}
+  if(ts.indexOf('팬카페')>-1){L.push('   - 팬카페 / 링크배너: '+(v('f_banner')||'-')+' / 유튜브영역: '+(rad('cyt')||'(미선택)'));}
+  if(ts.indexOf('치지직 패널')>-1){L.push('   - 치지직 패널 / 필요 종류: '+(v('f_panel')||'-'));}
+  if(ts.indexOf('스케줄표')>-1){L.push('   - 스케줄표 / 디자인: '+(rad('sch')||'(미선택)'));}
+  if(ts.indexOf('기타')>-1){L.push('   - 기타 / '+(v('f_etc')||'-'));}
+  L.push('3. 희망 마감일: '+(v('f_dl')||'(미작성)')+($('f_fast').checked?' [빠른 마감 희망]':''));
+  L.push('4. 컨셉 설명: '+(v('f_concept')||'(미작성)'));
+  L.push('5. 자료 전달: '+(v('f_file')||'(미작성)'));
+  var oa=rad('onair'); if(oa==='기타') oa='기타 ('+(v('f_onair_etc')||'-')+')';
+  L.push('6. 방송 송출 동의: '+(oa||'(미선택)'));
+  L.push('7. 포트폴리오 업로드: '+(v('f_pf')||'(미작성)'));
+  return L.join(NL);
+}
+function msg(t){$('msg').textContent=t;setTimeout(function(){if($('msg').textContent===t)$('msg').textContent='';},2800);}
+$('copyBtn').addEventListener('click',function(){
+  var t=build();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){msg('복사되었어요! 아트머그 문의에 붙여넣어 주세요');},function(){fb(t);});
+  } else { fb(t); }
+});
+function fb(t){
+  var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');msg('복사되었어요!');}catch(e){msg('복사가 안 되면 직접 선택해 주세요');}
+  document.body.removeChild(ta);
+}
+$('resetBtn').addEventListener('click',function(){
+  document.querySelectorAll('input[type=text],textarea').forEach(function(e){e.value='';});
+  document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(function(e){e.checked=false;});
+  document.querySelectorAll('.sub').forEach(function(e){e.style.display='none';});
+  $('pt_rt').style.display='none';$('pt_etc').style.display='none';
+  $('f_onair_etc').style.display='none';
+  msg('초기화되었어요');
+  sendH();
+});
+
+/* ---------- 견적 계산기 ---------- */
+function initCalc(){
+  var st={items:{},etc:{}}, active=0;
+  function won(n){return n.toLocaleString('ko-KR')+'원';}
+  function selCount(gi){
+    var g=CALC[gi], n=0;
+    g.items.forEach(function(it,ii){ if(st.items[gi+'_'+ii]) n++; });
+    if(g.allowEtc && st.etc[gi]) n++;
+    return n;
+  }
+  function total(){
+    var sum=0;
+    CALC.forEach(function(g,gi){
+      g.items.forEach(function(it,ii){ if(st.items[gi+'_'+ii]) sum+=it.price; });
+      if(g.allowEtc && st.etc[gi]) sum+=(g.etcUnit||0)*st.etc[gi];
+    });
+    $('calcTotal').textContent=won(sum);
+    sendH();
+  }
+  function chips(){
+    var box=$('calcChips'); box.innerHTML='';
+    CALC.forEach(function(g,gi){
+      var c=document.createElement('button');
+      c.className='calc-chip'+(gi===active?' on':'');
+      c.appendChild(document.createTextNode(g.short||g.group));
+      var n=selCount(gi);
+      if(n){ var b=document.createElement('span'); b.className='badge'; b.textContent=n; c.appendChild(b); }
+      c.onclick=function(){ active=gi; body(); chips(); };
+      box.appendChild(c);
+    });
+  }
+  function body(){
+    var g=CALC[active];
+    $('calcTab').textContent=g.group||g.short;
+    var box=$('calcBody'); box.innerHTML='';
+    g.items.forEach(function(it,ii){
+      var key=active+'_'+ii;
+      var ci=document.createElement('div'); ci.className='ci'+(st.items[key]?' on':'');
+      var dot=document.createElement('span'); dot.className='dot';
+      var lab=document.createElement('span'); lab.textContent=it.label;
+      var pr=document.createElement('span'); pr.className='price'; pr.textContent=it.price?won(it.price):'문의';
+      ci.appendChild(dot); ci.appendChild(lab); ci.appendChild(pr);
+      if(it.desc){
+        var tip=document.createElement('span'); tip.className='tip'; tip.textContent='i';
+        var tb=document.createElement('span'); tb.className='ci-tipbox'; tb.textContent=it.desc;
+        tip.appendChild(tb);
+        tip.onclick=function(e){ e.stopPropagation();
+          var open=ci.classList.contains('tipopen');
+          document.querySelectorAll('.ci.tipopen').forEach(function(x){x.classList.remove('tipopen');});
+          if(!open) ci.classList.add('tipopen');
+        };
+        ci.appendChild(tip);
+      }
+      ci.onclick=function(){ if(st.items[key]) delete st.items[key]; else st.items[key]=1; body(); total(); chips(); };
+      box.appendChild(ci);
+    });
+    if(g.allowEtc){
+      var etc=document.createElement('div'); etc.className='ci ci-etc'+(st.etc[active]?' on':'');
+      var dot=document.createElement('span'); dot.className='dot';
+      var lab=document.createElement('span'); lab.textContent='그외';
+      var inp=document.createElement('input'); inp.type='number'; inp.min='1'; inp.placeholder='개수';
+      if(st.etc[active]) inp.value=st.etc[active];
+      var unit=document.createElement('span'); unit.className='unit'; unit.textContent='개 · '+won(g.etcUnit)+'/개';
+      inp.onclick=function(e){ e.stopPropagation(); };
+      inp.oninput=function(){
+        var n=parseInt(inp.value)||0;
+        if(n>0) st.etc[active]=n; else delete st.etc[active];
+        etc.className='ci ci-etc'+(st.etc[active]?' on':'');
+        total(); chips();
+      };
+      etc.appendChild(dot); etc.appendChild(lab); etc.appendChild(inp); etc.appendChild(unit);
+      box.appendChild(etc);
+    }
+  }
+  if(!CALC.length) return;
+  chips(); body(); total();
+}
+
+/* ---------- 작업물 갤러리 ---------- */
+var curCat='', view=[], pos=0;
+var tabsEl=$('tabs'), gridEl=$('grid');
+function makeTabs(){
+  tabsEl.innerHTML='';
+  CATS.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='tab'+(c===curCat?' on':''); b.textContent=c;
+    b.onclick=function(){curCat=c;makeTabs();render();};
+    tabsEl.appendChild(b);
+  });
+}
+function render(){
+  view=ITEMS.filter(function(it){return it.c===curCat;});
+  gridEl.innerHTML='';
+  view.forEach(function(it,i){
+    var a=document.createElement('div'); a.className='card';
+    var w=document.createElement('div'); w.className='im';
+    var img=document.createElement('img'); img.loading='lazy'; img.src=it.t; img.alt=it.c;
+    img.onload=sendH;
+    var cap=document.createElement('div'); cap.className='cap'; cap.textContent=it.c+' · '+(i+1);
+    w.appendChild(img); a.appendChild(w); a.appendChild(cap);
+    a.onclick=function(){openLB(i);};
+    gridEl.appendChild(a);
+  });
+  sendH();
+}
+var lb=$('lb'), lbImg=$('lbImg');
+function openLB(i){pos=i;show();lb.classList.add('show');positionLB();sendH();}
+function show(){
+  var it=view[pos];
+  lbImg.src=it.f;
+  $('lbCat').textContent=it.c;
+  $('lbIdx').textContent=(pos+1)+' / '+view.length;
+}
+function closeLB(){lb.classList.remove('show');}
+function prev(){pos=(pos-1+view.length)%view.length;show();}
+function next(){pos=(pos+1)%view.length;show();}
+$('lbClose').onclick=closeLB;
+$('lbPrev').onclick=function(e){e.stopPropagation();prev();};
+$('lbNext').onclick=function(e){e.stopPropagation();next();};
+lb.onclick=function(e){if(e.target===lb)closeLB();};
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('show'))return;
+  if(e.key==='Escape')closeLB();
+  else if(e.key==='ArrowLeft')prev();
+  else if(e.key==='ArrowRight')next();
+});
+var tx=0;
+lbImg.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;},{passive:true});
+lbImg.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-tx;
+  if(dx>45)prev(); else if(dx<-45)next();
+},{passive:true});
+
+/* ---------- 아트머그(부모 창) 연동 — 기존과 같은 방식 ---------- */
+var inFrame=(window.parent!==window);
+function sendH(){
+  if(!inFrame) return;
+  try{ parent.postMessage({height:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight)},'*'); }catch(e){}
+}
+var pv={rectTop:0,vh:window.innerHeight};
+function positionLB(){
+  if(inFrame){ lb.style.position='absolute'; lb.style.top=(-pv.rectTop)+'px'; lb.style.height=pv.vh+'px'; }
+  else { lb.style.position='fixed'; lb.style.top='0'; lb.style.height='100vh'; }
+}
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d) return;
+  if(d.type==='parentScroll'){
+    pv.rectTop=d.rectTop; pv.vh=d.viewHeight;
+    if(lb.classList.contains('show'))positionLB();
+  }
+  /* 퀵메뉴에서 섹션 이동 요청 */
+  if(d.type==='requestOffset'){
+    if(d.cat && CATS.indexOf(d.cat)>-1){ curCat=d.cat; makeTabs(); render(); }
+    var el=$(d.id);
+    if(el){
+      var off=el.getBoundingClientRect().top + window.pageYOffset;
+      parent.postMessage({type:'returnOffset', offset:off}, '*');
+    }
+  }
+});
+window.addEventListener('load',sendH);
+window.addEventListener('resize',function(){sendH();if(lb.classList.contains('show'))positionLB();});
+document.addEventListener('change',function(){setTimeout(sendH,120);});
+document.addEventListener('input',function(){setTimeout(sendH,120);});
+setInterval(sendH,1200);
+
+/* ---------- 데이터 불러오기 ---------- */
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  SLOTS=d.slots||SLOTS; NOTICE_IMG=d.noticeImg||''; TEXTS=d.texts||{}; CALC=d.calc||[];
+  CATS=d.cats||[]; ITEMS=d.items||[]; curCat=CATS[0]||'';
+  applyBasics(); initCalc(); makeTabs(); render();
+}).catch(function(e){ console.error('data.json 불러오기 실패',e); });
+</script>
+</body>
+</html>

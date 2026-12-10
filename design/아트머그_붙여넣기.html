@@ -1,0 +1,150 @@
+<!-- =========================================================
+     아트머그 상세설명에 붙여넣는 코드 (퀵메뉴 + 상세페이지 iframe)
+     ※ 아래 SRC 주소만 새 페이지 주소로 바꿔주세요
+     ========================================================= -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+#qm-root{position:fixed;right:30px;top:50%;transform:translateY(-50%);z-index:999999;width:206px;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;}
+#qm-root *{box-sizing:border-box;}
+.qm-box{position:relative;background:#fbfaf6;border:1px solid #cfd5f5;padding:0 0 14px;box-shadow:6px 6px 0 rgba(47,75,255,.12);}
+.qm-box:before{content:'';position:absolute;inset:5px;border:1px solid rgba(47,75,255,.16);pointer-events:none;}
+.qm-title{position:relative;background:linear-gradient(110deg,#12143a,#2a2f7c);color:#fff;text-align:center;padding:16px 0 13px;margin-bottom:14px;}
+.qm-title b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.32em;}
+.qm-title i{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:13px;color:#b9c2ff;margin-top:2px;}
+.qm-title:after{content:'';position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-5px;background:#fbfaf6;border:1px solid #2f4bff;transform:rotate(45deg);}
+.qm-list{display:flex;flex-direction:column;gap:6px;padding:4px 14px 0;}
+.qm-item{position:relative;width:100%;background:#fff;border:1px solid #cfd5f5;color:#1c2050;font-family:inherit;font-weight:600;font-size:13px;padding:10px 0 10px 12px;cursor:pointer;transition:.18s;outline:none;}
+.qm-item:before{content:'';position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;border:1px solid #2f4bff;transform:rotate(45deg);transition:.18s;}
+.qm-item:hover{background:#1c2050;border-color:#1c2050;color:#fff;}
+.qm-item:hover:before{background:#fff;border-color:#fff;}
+.qm-page{display:flex;align-items:center;justify-content:center;gap:14px;margin:11px 0 10px;color:#2f4bff;font-family:'Cinzel',serif;font-size:12px;font-weight:600;}
+.qm-page span.nav{cursor:pointer;font-size:13px;padding:2px 6px;user-select:none;color:#9aa3d8;transition:.15s;}
+.qm-page span.nav:hover{color:#2f4bff;}
+.qm-contact{display:block;width:calc(100% - 28px);margin:0 14px;background:#2f4bff;border:none;color:#fff;font-family:inherit;font-weight:700;font-size:14px;padding:12px 0;cursor:pointer;box-shadow:3px 3px 0 #1c2050;transition:.15s;outline:none;}
+.qm-contact:hover{background:#1f33c9;}
+.qm-contact:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1c2050;}
+.qm-top{text-align:center;margin-top:12px;color:#8a8fb3;font-family:'Cinzel',serif;font-size:11px;font-weight:600;cursor:pointer;letter-spacing:.25em;}
+.qm-top:hover{color:#2f4bff;}
+@media(max-width:1400px){#qm-root{display:none;}}
+</style>
+
+<div id="qm-root">
+  <div class="qm-box">
+    <div class="qm-title"><b>QUICK MENU</b><i>Lucian's Atelier</i></div>
+    <div class="qm-list" id="qm-list"></div>
+    <div class="qm-page">
+      <span class="nav" id="qm-prev">❮</span>
+      <span id="qm-idx">1 / 1</span>
+      <span class="nav" id="qm-next">❯</span>
+    </div>
+    <button class="qm-contact" id="qm-contact">✦ 문의하기</button>
+    <div class="qm-top" id="qm-top">TOP ▲</div>
+  </div>
+</div>
+
+<script>
+/* ===== 1) 퀵 메뉴 ===== */
+(function(){
+  var QM=[
+    {label:'공지사항',     id:'sec-notice'},
+    {label:'견적 계산기',  id:'sec-calc'},
+    {label:'신청양식',     id:'sec-form'},
+    {label:'포스터',      id:'sec-gallery', cat:'포스터'},
+    {label:'캐릭터 시트', id:'sec-gallery', cat:'캐릭터 시트'},
+    {label:'팬카페',      id:'sec-gallery', cat:'팬카페'},
+    {label:'쇼츠 프레임', id:'sec-gallery', cat:'쇼츠프레임'},
+    {label:'치지직 패널', id:'sec-gallery', cat:'패널'},
+    {label:'스케줄표',    id:'sec-gallery', cat:'스케줄표'},
+    {label:'로고',        id:'sec-gallery', cat:'로고'},
+    {label:'유튜브 배너', id:'sec-gallery', cat:'유튜브'},
+    {label:'방송배경',    id:'sec-gallery', cat:'방송배경&다시보기'},
+    {label:'기타',        id:'sec-gallery', cat:'기타디자인'}
+  ];
+  var per=6, page=0, pages=Math.ceil(QM.length/per);
+  var listEl=document.getElementById('qm-list'), idxEl=document.getElementById('qm-idx');
+
+  function frame(){ return document.getElementById('lucian-full-frame'); }
+  function go(id,cat){
+    var f=frame();
+    if(f && f.contentWindow){ f.contentWindow.postMessage({type:'requestOffset', id:id, cat:cat||''}, '*'); }
+  }
+  function render(){
+    listEl.innerHTML='';
+    var s=page*per, e=Math.min(s+per, QM.length);
+    for(var i=s;i<e;i++){
+      (function(item){
+        var b=document.createElement('button');
+        b.className='qm-item'; b.textContent=item.label;
+        b.onclick=function(){ go(item.id, item.cat); };
+        listEl.appendChild(b);
+      })(QM[i]);
+    }
+    idxEl.textContent=(page+1)+' / '+pages;
+  }
+  document.getElementById('qm-prev').onclick=function(){ page=(page-1+pages)%pages; render(); };
+  document.getElementById('qm-next').onclick=function(){ page=(page+1)%pages; render(); };
+  document.getElementById('qm-top').onclick=function(){ window.scrollTo({top:0, behavior:'smooth'}); };
+  document.getElementById('qm-contact').onclick=function(){ go('sec-form'); };
+
+  window.addEventListener('message', function(e){
+    if(e.data && e.data.type==='returnOffset'){
+      var f=frame(); if(!f) return;
+      var top=e.data.offset + f.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({top: top-30, behavior:'smooth'});
+    }
+  });
+  render();
+})();
+
+/* ===== 2) 본문 더보기 자동 해제 ===== */
+(function(){
+  function unlock(){
+    var box=document.querySelector('.detailinfo'); if(!box) return;
+    box.classList.remove('showstep1');
+    box.style.maxHeight='none'; box.style.overflow='visible';
+    var c=box.querySelector('.showcontent');
+    if(c){ c.style.maxHeight='none'; c.style.overflow='visible'; }
+    var b=document.querySelectorAll('.btn_open_btn,.btn_open,.btn_close');
+    for(var i=0;i<b.length;i++){ b[i].style.display='none'; }
+  }
+  if(document.readyState!=='loading'){ unlock(); }
+  else { document.addEventListener('DOMContentLoaded', unlock); }
+  setTimeout(unlock,1000); setTimeout(unlock,2500);
+})();
+
+/* ===== 3) 상세페이지 iframe 자동삽입 ===== */
+(function(){
+  var SRC='https://hanria0210.github.io/lucian-artmug/design/';   // ← 새 페이지 주소 (바뀌면 여기만 수정)
+  function inject(){
+    if(document.getElementById('lucian-full-frame')) return;
+    var box=document.getElementById('detailViews'); if(!box) return;
+    var content=box.querySelector('.showcontent')||box;
+    var kids=content.children;
+    for(var i=0;i<kids.length;i++){ if(kids[i].id!=='lucian-full-frame'){ kids[i].style.display='none'; } }
+
+    var ifr=document.createElement('iframe');
+    ifr.id='lucian-full-frame';
+    ifr.src=SRC;
+    ifr.setAttribute('allow','clipboard-write');
+    ifr.setAttribute('scrolling','no');
+    ifr.style.cssText='display:block;width:100%;min-width:100%;border:none;margin:0;padding:0;height:3000px;';
+    content.appendChild(ifr);
+
+    window.addEventListener('message', function(e){
+      if(e.data && e.data.height){ ifr.style.height=e.data.height+'px'; }
+    });
+    var sendScroll=function(){
+      if(ifr.contentWindow){
+        ifr.contentWindow.postMessage({type:'parentScroll', rectTop:ifr.getBoundingClientRect().top, viewHeight:window.innerHeight}, '*');
+      }
+    };
+    window.addEventListener('scroll', sendScroll);
+    window.addEventListener('resize', sendScroll);
+    ifr.addEventListener('load', function(){ setTimeout(sendScroll,300); });
+  }
+  if(document.readyState!=='loading'){ inject(); }
+  else { document.addEventListener('DOMContentLoaded', inject); }
+  setTimeout(inject,1200); setTimeout(inject,3000);
+})();
+</script>
