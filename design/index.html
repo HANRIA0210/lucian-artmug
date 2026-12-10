@@ -200,7 +200,8 @@ textarea{resize:vertical;min-height:82px;}
 #msg{text-align:center;font-size:14px;color:var(--main);font-weight:700;margin-top:14px;min-height:20px;}
 
 /* ---------- 작업물 ---------- */
-.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px;}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:22px;}
+.tabs .tab{text-align:center;overflow:hidden;text-overflow:ellipsis;}
 .tab{padding:8px 16px;border:1px solid var(--lilac);border-radius:999px;background:#fff;color:var(--ink2);font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:.15s;}
 .tab:hover{border-color:var(--main);color:var(--main);}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#fff;}
@@ -259,6 +260,8 @@ textarea{resize:vertical;min-height:82px;}
 }
 @media(max-width:600px){
   .grid{column-count:2;}
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .tab{padding:8px 6px;font-size:12.5px;}
   .slot-wrap{gap:8px;}
   .slot .dots svg{width:28px;height:28px;}
   .lb-arrow{width:40px;height:40px;}#lbPrev{left:10px;}#lbNext{right:10px;}
@@ -563,15 +566,6 @@ textarea{resize:vertical;min-height:82px;}
     <p class="lead">각 항목당 위(예전 작업물) ~ 아래(최신 작업물) 순으로 업로드되어 있습니다.</p>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
-
-    <div class="ending">
-      <div class="icons"><span><svg><use href="#hourglass"/></svg></span><span><svg><use href="#key"/></svg></span></div>
-      <div class="pal">
-        <i style="background:#d2d3f1"></i><i style="background:#9878d9"></i><i style="background:#494159"></i>
-        <span style="margin-left:6px">Color palette</span>
-      </div>
-      <span class="hex">#9878D9</span>
-    </div>
 
   </div>
 </div>
