@@ -671,6 +671,7 @@ function makeTabs(){
 function render(){
   view=ITEMS.filter(function(it){return it.c===curCat;});
   gridEl.innerHTML='';
+  if(!view.length){ gridEl.innerHTML='<p class="lead" style="column-span:all;padding:30px 0">작업물을 준비 중이에요.</p>'; sendH(); return; }
   view.forEach(function(it,i){
     var a=document.createElement('div'); a.className='card';
     var w=document.createElement('div'); w.className='im';
