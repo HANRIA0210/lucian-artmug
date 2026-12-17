@@ -232,11 +232,6 @@
       "cat": "chat"
     },
     {
-      "src": "works/rb20.jpg",
-      "gif": "works/rb20.gif",
-      "cat": "chat"
-    },
-    {
       "src": "works/rb21.jpg",
       "gif": "works/rb21.gif",
       "cat": "chat"
@@ -264,6 +259,11 @@
     {
       "src": "works/rb25.jpg",
       "gif": "works/rb25.gif",
+      "cat": "game"
+    },
+    {
+      "src": "works/rb20.jpg",
+      "gif": "works/rb20.gif",
       "cat": "game"
     }
   ]
