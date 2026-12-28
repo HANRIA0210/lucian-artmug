@@ -391,3 +391,8 @@ b { font-weight: 700; }
   .usage-tbl col:first-child, .usage-tbl tbody th { width: 22%; }
   .u-yes { width: 14px; height: 14px; }
 }
+
+/* 신청서 예상 금액 */
+.est { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 16px 20px; border-radius: 14px; background: var(--lav-l); border: 1px solid var(--line); }
+.est span { font-weight: 700; color: var(--text); }
+.est b { font-size: 24px; font-weight: 800; color: var(--lav-d); white-space: nowrap; }

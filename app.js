@@ -60,6 +60,12 @@ function lucianStart(C) {
   }).join('');
   $$('#addonPick .ap').forEach(function (el, i) { var x = list(P.addons)[i]; $('.ap-name', el).textContent = shortName(x.name); $('.ap-price', el).textContent = plain(x.price); });
   if (!list(P.addons).length) { $('#addonPick').innerHTML = '<p class="hint">추가금 요소가 없어요.</p>'; }
+  /* 신청서 7. 예상 금액 — 채팅창 종류 고르기 */
+  $('#planPick').innerHTML = list(P.plans).map(function (p, i) {
+    return '<label class="ap"><input type="checkbox" data-plan="' + i + '"' + (i === 0 ? ' checked' : '') + '><span class="ap-name"></span><b class="ap-price"></b></label>';
+  }).join('');
+  $$('#planPick .ap').forEach(function (el, i) { var p = list(P.plans)[i]; $('.ap-name', el).textContent = plain(p.title); $('.ap-price', el).textContent = plain(p.price); });
+  window.__plans = list(P.plans);
   /* 미리보기(옵션 고르기)에도 같은 추가금 요소 — 양쪽 체크·개수를 맞춘다 */
   $('#pvAddonPick').innerHTML = $('#addonPick').innerHTML;
   if (!list(P.addons).length) $('.pv-addons').style.display = 'none';
@@ -213,6 +219,29 @@ function lucianStart(C) {
     return rows.length ? rows : ['- 없음'];
   }
 
+  /* 금액 계산: 'n원' 중 마지막 숫자를 읽는다 (예: '1종당 10,000원' → 10000) */
+  var won = function (t) { var d = document.createElement('div'); d.innerHTML = String(t || ''); var m = d.textContent.match(/[\d,]+(?=\s*원)/g); return m ? (parseInt(m[m.length - 1].replace(/,/g, ''), 10) || 0) : 0; };
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  function planNames() {
+    return $$('#planPick input:checked').map(function (cb) { return cb.closest('.ap').querySelector('.ap-name').textContent; });
+  }
+  function estimate() {
+    var plans = window.__plans || [], picked = $$('#planPick input:checked').map(function (cb) { return Number(cb.getAttribute('data-plan')); });
+    var total = 0;
+    picked.forEach(function (i, k) {
+      var p = plans[i] || {}, price = won(p.price);
+      /* 두 종류를 같이 신청하면 안내문(예: 45,000원)의 할인 금액을 적용 */
+      if (k > 0 && won(p.note)) price = won(p.note);
+      total += price;
+    });
+    $$('#addonPick .ap').forEach(function (el) {
+      if (!$('input', el).checked) return;
+      var q = $('[data-qty]', el), n = q ? Math.max(1, Number(q.value) || 1) : 1;
+      total += won($('.ap-price', el).textContent) * n;
+    });
+    return total;
+  }
+
   function buildText() {
     return [
       '[ 디자인 신청 양식 ]',
@@ -222,7 +251,8 @@ function lucianStart(C) {
       '- 활동명(한글) : ' + v('f_ko'),
       '- 활동명(영문) : ' + v('f_en'),
       '',
-      '2. 상세 옵션'
+      '2. 상세 옵션',
+      '- 채팅창 종류 : ' + (planNames().join(' + ') || '미선택')
     ].concat(labels.map(function (l) { return '- ' + l[1] + ' : ' + state[l[0]]; })).concat([
       '',
       '3. 추가금 요소'
@@ -233,7 +263,9 @@ function lucianStart(C) {
       '5. 컨셉 설명 :',
       v('f_concept'),
       '',
-      '6. 자료 전달 : ' + v('f_drive')
+      '6. 자료 전달 : ' + v('f_drive'),
+      '',
+      '7. 예상금액 : ' + fmt(estimate()) + '원'
     ]).join('\n');
   }
 
@@ -264,6 +296,7 @@ function lucianStart(C) {
       return '<li><span>' + short[l[0]] + '</span><b>' + state[l[0]] + '</b></li>';
     }).join('');
     $('#out').textContent = buildText();
+    $('#estTotal').textContent = fmt(estimate()) + '원';
     applyAddons();
     postHeight();
   }
